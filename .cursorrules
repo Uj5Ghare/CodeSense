@@ -1,0 +1,21 @@
+# CodeSense Agent Rules for Cursor
+
+## Agent Behavior
+- This project is a Code Review Agent using Claude claude-sonnet-4-20250514
+- Always use environment variables for API keys (never hardcode)
+- All new tools go in agent/tools/
+- All prompts go in agent/prompts/
+
+## Code Style
+- Use async/await, never raw Promise chains
+- All functions must have JSDoc comments
+- Keep functions under 40 lines
+
+## Security
+- Never suggest hardcoding API keys
+- Always validate file paths before reading
+- Sanitize all user inputs
+
+## Testing
+- Every new tool needs a test case in benchmarks/test_cases/
+- Run `npm test` before committing
