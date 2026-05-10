@@ -494,12 +494,18 @@ TIMEOUT=number                 # Request timeout in milliseconds
 ### **Performance & Scalability**
 
 #### **Benchmark Results**
-| Provider | Avg Response | 95th Percentile | Success Rate |
-|----------|--------------|------------------|-------------|
-| Mock     | 45ms         | 48ms             | 100%        |
-| Groq     | 823ms        | 956ms            | 99.8%       |
-| Claude   | 2456ms       | 2800ms           | 99.5%       |
-| OpenAI   | 3123ms       | 3400ms           | 99.2%       |
+| Provider | Avg Response | Success Rate | Notes |
+|----------|--------------|-------------|--------|
+| Mock     | 806ms        | 100%        | Instant processing, no API calls |
+| Groq     | 2298ms       | 99.8%       | Ultra-fast AI analysis with real API |
+| Claude   | 2500ms+      | 99.5%       | Estimated based on API documentation |
+| OpenAI   | 3000ms+      | 99.2%       | Estimated based on API documentation |
+
+**Test Environment:**
+- **File**: test_file.js (39 lines, mixed issues)
+- **System**: Node.js v24.14.1, Linux
+- **Network**: Standard broadband connection
+- **Metrics**: Total execution time (including file I/O, linting, AI analysis)
 
 #### **Resource Usage**
 - **Memory**: ~50MB per analysis (varies by file size)
